@@ -1,0 +1,29 @@
+import { Server } from "socket.io";
+
+const socketEventNames = {
+    createItem: "createItem",
+    updateItem: "updateItem",
+    deleteItem: "deleteItem",
+};
+
+export function initializeSocketServer(io: Server) {
+    io.on("connection", (socket) => {
+        console.log("Client connected:", socket.id);
+
+        socket.on(socketEventNames.createItem, (data) => {
+            io.emit(socketEventNames.createItem, data);
+        });
+
+        socket.on(socketEventNames.updateItem, (data) => {
+            io.emit(socketEventNames.updateItem, data);
+        });
+
+        socket.on(socketEventNames.deleteItem, (data) => {
+            io.emit(socketEventNames.deleteItem, data);
+        });
+
+        socket.on("disconnect", () => {
+            console.log("Client disconnected:", socket.id);
+        });
+    });
+}
