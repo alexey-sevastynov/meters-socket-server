@@ -9,9 +9,15 @@ const httpServer = createServer(app);
 
 const io = new Server(httpServer, {
     cors: {
-        origin: ["http://localhost:5173", "https://alexey-sevastynov.github.io/meters-data"],
-        methods: ["GET", "POST"],
+        origin: [
+            "http://localhost:5173",
+            "https://alexey-sevastynov.github.io",
+            "https://alexey-sevastynov.github.io/meters-data",
+        ],
+        methods: ["GET", "POST", "PUT", "DELETE"],
+        credentials: true,
     },
+    transports: ["websocket"],
 });
 
 initializeSocketServer(io);
